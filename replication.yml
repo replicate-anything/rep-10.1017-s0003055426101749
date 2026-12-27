@@ -3,7 +3,7 @@ paper:
   title: "Portraits of Power: Facial Appearance and the Tacit Domain of Political Selection in China"
   journal: American Political Science Review
   year: 2026
-  authors: Junyan Jiang, Songpo Yang
+  author: "Jiang, Junyan and Yang, Songpo"
   source_repository: https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/LCZERW
   # Pin folder slug to the study repo directory name
   study_folder: rep-10.1017-s0003055426101749
@@ -221,6 +221,7 @@ steps:
     type: format
     parent: fig_4
     format: format_fig_4
+    code: code/figures/fig_4.R
 
   - id: access_fig_5_data
     type: transform
@@ -229,8 +230,18 @@ steps:
       Author-precomputed conjoint AMCE tables (Dataverse files 13684105,
       13684086, 13684076, 13684101). Baked under outputs/ so Shiny Live Run
       with given=parents works offline.
-    engine: r
+    engine: dataverse
+    original: true
     code: code/steps/access_fig_5_data.R
+    files:
+      - path: outputs/attractiveness.csv
+        id: "13684105"
+      - path: outputs/trustworthiness.csv
+        id: "13684086"
+      - path: outputs/competence.csv
+        id: "13684076"
+      - path: outputs/aggressiveness.csv
+        id: "13684101"
     outputs:
       - outputs/attractiveness.csv
       - outputs/trustworthiness.csv
@@ -268,3 +279,4 @@ steps:
     type: format
     parent: fig_5
     format: format_fig_5
+    code: code/figures/fig_5.R
